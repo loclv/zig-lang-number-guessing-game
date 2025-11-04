@@ -7,3 +7,7 @@ zig-out/
 *.so
 *.dylib
 *.dll
+.zigmod
+deps.zig
+files.zig
+*.log
