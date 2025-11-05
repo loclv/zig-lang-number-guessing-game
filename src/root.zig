@@ -5,6 +5,9 @@
 // reading input, random number generation, and more.
 const std = @import("std");
 
+// Import our custom number utilities
+const number = @import("utils/number.zig");
+
 // A struct (structure) is like a blueprint for creating objects.
 // This struct represents our entire number guessing game and holds all its data.
 // In Zig, structs are very important - they're used for grouping related data together.
@@ -37,26 +40,9 @@ pub const NumberGuessingGame = struct {
     // 'pub' means other files can call this function.
     // 'init' is a special name in Zig - it's like a constructor that creates new instances.
     pub fn init(min: u32, max: u32) NumberGuessingGame {
-        // We need a random number for the player to guess.
-        // std.time.timestamp() gives us the current time as a number we can use as a "seed"
-        // for our random number generator. This ensures we get different numbers each time.
-        const seed = @as(u64, @intCast(std.time.timestamp()));
-
-        // This is a simple random number algorithm called "xorshift"
-        // It's a way to generate pseudo-random numbers using only basic math operations.
-        // We start with our seed (time-based number)
-        var x: u64 = seed;
-
-        // These three lines are the xorshift algorithm - it "scrambles" our number
-        // to make it look random. The numbers 13, 7, and 17 are special values that work well.
-        x ^= x << 13; // XOR with left shift by 13
-        x ^= x >> 7; // XOR with right shift by 7
-        x ^= x << 17; // XOR with left shift by 17
-
-        // Now we convert our "random-looking" number into a number between min and max.
-        // x % (max - min + 1) gives us a number from 0 to (max-min)
-        // Adding min shifts it to be from min to max.
-        const random_number = min + @as(u32, @intCast(x % (max - min + 1)));
+        // Use our utility function to generate a random number
+        // This replaces the manual xorshift implementation with a reusable utility
+        const random_number = number.random(min, max);
 
         // Return a new NumberGuessingGame struct with all fields initialized.
         // In Zig, we use field names to make it clear what we're setting.
@@ -115,13 +101,8 @@ pub const NumberGuessingGame = struct {
 
     // Reset the game for a new round (when player wants to play again)
     pub fn reset(self: *NumberGuessingGame) void {
-        // Generate a new random number (same algorithm as init)
-        const seed = @as(u64, @intCast(std.time.timestamp()));
-        var x: u64 = seed;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        const random_number = self.min_range + @as(u32, @intCast(x % (self.max_range - self.min_range + 1)));
+        // Use our utility function to generate a new random number
+        const random_number = number.random(self.min_range, self.max_range);
 
         // Reset all game state back to initial values
         self.target_number = random_number;

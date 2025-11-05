@@ -48,7 +48,9 @@ zig build run
 zig-game/
 ├── src/
 │   ├── main.zig          # Application entry point
-│   └── root.zig          # Game logic and library functions
+│   ├── root.zig          # Main game logic and NumberGuessingGame struct
+│   └── utils/
+│       └── number.zig    # Number utility functions (random, range checking)
 ├── build.zig             # Build configuration
 ├── build.zig.zon         # Package dependencies
 ├── README.md             # This file
@@ -59,7 +61,7 @@ zig-game/
 
 ### Random Number Generation
 
-The game uses a custom xorshift pseudo-random number generator for cross-platform consistency and reproducibility.
+The game uses a custom xorshift pseudo-random number generator implemented in `src/utils/number.zig`. This provides better randomness than simple timestamp modulo and is reusable across the application.
 
 ### Input Handling
 
