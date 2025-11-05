@@ -49,9 +49,9 @@ pub const NumberGuessingGame = struct {
 
         // These three lines are the xorshift algorithm - it "scrambles" our number
         // to make it look random. The numbers 13, 7, and 17 are special values that work well.
-        x ^= x << 13;  // XOR with left shift by 13
-        x ^= x >> 7;   // XOR with right shift by 7
-        x ^= x << 17;  // XOR with left shift by 17
+        x ^= x << 13; // XOR with left shift by 13
+        x ^= x >> 7; // XOR with right shift by 7
+        x ^= x << 17; // XOR with left shift by 17
 
         // Now we convert our "random-looking" number into a number between min and max.
         // x % (max - min + 1) gives us a number from 0 to (max-min)
@@ -61,13 +61,13 @@ pub const NumberGuessingGame = struct {
         // Return a new NumberGuessingGame struct with all fields initialized.
         // In Zig, we use field names to make it clear what we're setting.
         return NumberGuessingGame{
-            .target_number = random_number,  // The secret number
-            .attempts = 0,                   // Start with 0 guesses
-            .max_attempts = 10,              // Allow up to 10 guesses
-            .game_won = false,               // Game not won yet
-            .game_over = false,              // Game not over yet
-            .min_range = min,                // Store the minimum range
-            .max_range = max,                // Store the maximum range
+            .target_number = random_number, // The secret number
+            .attempts = 0, // Start with 0 guesses
+            .max_attempts = 10, // Allow up to 10 guesses
+            .game_won = false, // Game not won yet
+            .game_over = false, // Game not over yet
+            .min_range = min, // Store the minimum range
+            .max_range = max, // Store the maximum range
         };
     }
 
@@ -83,7 +83,7 @@ pub const NumberGuessingGame = struct {
             // Player won! Update game state and return the result
             self.game_won = true;
             self.game_over = true;
-            return .correct;  // This is an "enum literal" - we'll define GuessResult below
+            return .correct; // This is an "enum literal" - we'll define GuessResult below
         }
         // Check if the guess is too low
         else if (guess < self.target_number) {
@@ -135,8 +135,8 @@ pub const NumberGuessingGame = struct {
 // This is perfect for representing the result of a guess.
 // Enums make our code more readable and prevent bugs.
 pub const GuessResult = enum {
-    correct,  // Player guessed exactly right
-    too_low,  // Player's guess was below the target
+    correct, // Player guessed exactly right
+    too_low, // Player's guess was below the target
     too_high, // Player's guess was above the target
 };
 
@@ -298,21 +298,6 @@ pub fn bufferedPrint() !void {
     try stdout.flush();
 }
 
-// A simple function that adds two numbers together.
-// This demonstrates basic function syntax and is used in tests.
-pub fn add(a: i32, b: i32) i32 {
-    return a + b;
-}
-
-// Tests in Zig are special functions that verify our code works correctly.
-// They run when we use 'zig build test' and help catch bugs.
-// This test checks that our add function works properly.
-test "basic add functionality" {
-    // std.testing.expect() checks that something is true
-    // If it's false, the test fails and shows an error
-    try std.testing.expect(add(3, 7) == 10);
-}
-
 // Test that our game initializes correctly
 test "number guessing game initialization" {
     // Create a game and check that all initial values are correct
@@ -330,8 +315,8 @@ test "number guessing game initialization" {
 test "guess result logic" {
     // Create a game, but set a known target number so we can test predictably
     const game = NumberGuessingGame.init(1, 100);
-    var mutable_game = game;  // Make a copy we can modify
-    mutable_game.target_number = 50;  // Set target to 50 for testing
+    var mutable_game = game; // Make a copy we can modify
+    mutable_game.target_number = 50; // Set target to 50 for testing
 
     // Test guessing too low
     var result = mutable_game.makeGuess(25);

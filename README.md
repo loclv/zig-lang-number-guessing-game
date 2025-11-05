@@ -62,11 +62,13 @@ zig-game/
 The game uses a custom xorshift pseudo-random number generator for cross-platform consistency and reproducibility.
 
 ### Input Handling
+
 - Reads from stdin with proper error handling
 - Validates numeric input and range checking
 - Handles EOF and interrupted input gracefully
 
 ### Game Architecture
+
 - `NumberGuessingGame` struct encapsulates all game state
 - Clean separation between game logic and I/O operations
 - Comprehensive error handling throughout
@@ -80,6 +82,7 @@ zig build test
 ```
 
 The game includes comprehensive tests for:
+
 - Game initialization
 - Guess result logic
 - Win/lose conditions
