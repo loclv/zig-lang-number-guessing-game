@@ -7,12 +7,21 @@ pub fn random(min: u32, max: u32) u32 {
     const seed = @as(u64, @intCast(std.time.timestamp()));
 
     // Xorshift algorithm - produces better random numbers than simple modulo
+    // @see https://en.wikipedia.org/wiki/Xorshift
+    // @example seed = 1762619717
     var x: u64 = seed;
+    // @example x = 14437652615493
     x ^= x << 13;
+    // @example x = 14550345293543
     x ^= x >> 7;
+    // @example x = 1907139653130493671
     x ^= x << 17;
 
     // Convert to desired range: min to max inclusive
+    // @example min = 1, max = 100
+    // @example range = 100 - 1 + 1 = 100
+    // @example x_mod_range = 1907139653130493671 % 100 = 71
+    // @example result = 1 + 71 = 72
     return min + @as(u32, @intCast(x % (max - min + 1)));
 }
 
